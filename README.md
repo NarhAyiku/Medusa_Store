@@ -1,30 +1,36 @@
-<div align="center">
-
-<img src=".github/readme/badge.webp" alt="Medusa Store logo" width="96">
+<img src=".github/readme/badge.webp" alt="" width="56" align="left">
 
 # Medusa Store
 
-**The engine behind an online shop, made for Ghana.**
+The engine behind an online shop, made for Ghana.
 
-<br>
+<br clear="left">
 
-<img src=".github/readme/steps.webp" alt="Shopper places an order, Paystack takes payment, the shop is told, hourly check for missed orders" width="100%">
+| | |
+|:--|:--|
+| **What it does** | Keeps products, orders and payments for an online shop |
+| **Money** | Prices in Ghana cedis, payments through Paystack |
+| **Shops** | Several websites can use it, each with its own customers |
+| **Sign-in** | Shoppers use the account they already have on the website |
+| **First used by** | The Eagles & Eaglets platform |
 
-</div>
+## How an order travels
 
-## The part customers never see
+```mermaid
+sequenceDiagram
+    actor Shopper
+    participant Shop as Shop website
+    participant Store as Medusa Store
+    participant Paystack
+    Shopper->>Shop: Places an order
+    Shop->>Store: Sends the order, already signed in
+    Store->>Paystack: Takes payment in cedis
+    Paystack-->>Store: Payment confirmed
+    Store-->>Shop: "This order is paid"
+    Note over Store,Shop: Every hour, anything the shop missed is sent again
+```
 
-Medusa Store looks after products, orders and payments, with prices in cedis and payments through Paystack.
-
-- **One engine, many shops.** Several websites can use it, each with its own customers.
-- **One sign-in.** Shoppers use the account they already have on the website.
-- **No lost orders.** It checks every hour and sends again anything the shop missed.
-
-It was first designed for the Eagles & Eaglets platform.
-
-**Built with** Medusa, TypeScript and Postgres.
-
-<br>
+Customers never see Medusa Store. They see a shop that takes their order, takes their money safely and never loses either.
 
 <details>
 <summary><b>Under the hood</b> (for developers)</summary>
